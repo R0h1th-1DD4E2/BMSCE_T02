@@ -209,11 +209,15 @@ async def test_led_pattern_generator(dut):
     test_duration = 2.0  # 2 seconds per pattern
     await tester.test_pattern(0, test_duration, 0)  # Knight Rider
     await tester.test_pattern(1, test_duration, 0)  # Walking Pair
+    await tester.test_pattern(6, test_duration, 0)  # Random Sparkle
+    await tester.test_pattern(7, test_duration, 0)  # All Off
 
     # Test some patterns at slow speed (0.25s sampling, 3s total duration)
     dut._log.info("\n\n********** TESTING SELECTED PATTERNS AT SLOW SPEED **********")
     slow_test_duration = 2.0  # 3 seconds per pattern for slow speed
     await tester.test_pattern(4, slow_test_duration, 1)   # Alternate - Slow
+    await tester.test_pattern(5, slow_test_duration, 1)   # Marquee - Slow
+    await tester.test_pattern(6, slow_test_duration, 1)   # Random Spark
     
     # Test pause functionality with different patterns
     dut._log.info("\n\n********** TESTING PAUSE FUNCTIONALITY **********")
